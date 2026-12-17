@@ -2,7 +2,7 @@
 
 App nativa de macOS que muestra **el avión que pasa más cerca de ti**, su posición en el mapa y toda su información: vuelo, aerolínea, origen y destino, altitud, velocidad, modelo y hacia dónde mirar para verlo.
 
-Hecha en SwiftUI y MapKit, con datos abiertos de ADS-B.
+Hecha en SwiftUI y MapKit, con datos abiertos de ADS-B y estética de terminal de fósforo verde: mapa vectorial verde sobre negro, recuadros de consola, texto monoespaciado y barra de teclas de función.
 
 ## Descargar
 
@@ -24,7 +24,7 @@ Requiere **macOS 14 Sonoma o posterior**. Funciona en Mac con Apple Silicon e In
 - **Tipo de vuelo:** comercial, privado, militar o policial, con un filtro en la barra de herramientas (comercial, privado o militar). Los aviones policiales se reconocen por su indicativo (POLICE, UKP, ZEUS, CUCO…) o por su propietario (Police, Policía, Polizei, Guardia Civil, Gendarmerie…).
 - **Iconos por tipo de nave:** cuatrimotor, fuselaje ancho, pasillo único, reactor regional o ejecutivo, turbohélice, avioneta, helicóptero, planeador, militar, globo y dron.
 
-Controles: arrastra el mapa para explorar (deja de seguir al avión; «Volver a seguir» lo recupera), **⌥-clic** para fijar otro punto de observación y «Ver el resto» para mostrar los demás aviones.
+Controles (teclado o clic en la barra inferior): **1–4** filtran por tipo (todos, comercial, privada, militar), **R** muestra el resto de aviones, **L** vuelve a tu posición y **F** vuelve a seguir al avión. Arrastra el mapa para explorar y usa **⌥-clic** para fijar otro punto de observación.
 
 ## Compilar desde el código
 

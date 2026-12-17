@@ -22,7 +22,11 @@ enum Snapshot {
                   "photo:", model.photo.value?.url.absoluteString ?? "none")
         }
         // Las fotos de AsyncImage no se dibujan en ImageRenderer; el panel sí.
-        let view = InfoPanel(model: model, onRetry: {}, scrolls: false).frame(width: 380, height: 900)
+        let view = InfoPanel(model: model, onRetry: {}, scrolls: false)
+            .frame(width: 440)
+            .padding(16)
+            .foregroundStyle(CRT.green)
+            .background(CRT.background)
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2
         if let tiff = renderer.nsImage?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff),

@@ -126,16 +126,21 @@ struct AircraftIcon: View {
     var heading: Double = 0
     var size: CGFloat? = nil
     var shadow = true
+    /// Colores propios (estética CRT); por defecto, el color del tipo con contorno oscuro.
+    var fill: Color? = nil
+    var ink: Color? = nil
+    var lineScale: CGFloat = 1
 
     var body: some View {
         let s = size ?? kind.size
         let sil = Silhouette.of(kind)
-        let line = 0.9 * s / 32
-        let ink = Color(hex: 0x111111)
+        let line = 0.9 * s / 32 * lineScale
+        let ink = ink ?? Color(hex: 0x111111)
+        let fill = fill ?? kind.color
         ZStack {
-            SilhouetteShape(primitives: sil.halo).fill(kind.color.opacity(0.18))
+            SilhouetteShape(primitives: sil.halo).fill((self.fill == nil ? fill : ink).opacity(0.18))
             SilhouetteShape(primitives: sil.lines).stroke(ink, lineWidth: line * sil.lineScale)
-            SilhouetteShape(primitives: sil.fill).fill(kind.color)
+            SilhouetteShape(primitives: sil.fill).fill(fill)
             SilhouetteShape(primitives: sil.fill).stroke(ink, style: StrokeStyle(lineWidth: line, lineJoin: .round))
         }
         .frame(width: s, height: s)
@@ -147,12 +152,9 @@ struct AircraftIcon: View {
 struct UseBadge: View {
     let use: FlightUse
 
+    var size: CGFloat = 14
+
     var body: some View {
-        Text(use.label)
-            .font(.caption2.weight(.semibold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 2)
-            .background(Capsule().fill(use.color))
+        Inverse(text: use.label.uppercased(), size: size)
     }
 }

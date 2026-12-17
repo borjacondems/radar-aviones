@@ -46,6 +46,9 @@ final class RadarModel: ObservableObject {
     @Published private(set) var status = "Buscando tu ubicación…"
     @Published private(set) var stale = false
     @Published private(set) var needsPoint = false
+    @Published private(set) var source: ADSBSource?
+    @Published private(set) var contactCount = 0
+    @Published private(set) var updatedAt: Date?
     @Published var useFilter: FlightUse? {
         didSet {
             UserDefaults.standard.set(useFilter?.rawValue, forKey: "useFilter")
@@ -92,7 +95,9 @@ final class RadarModel: ObservableObject {
     func refresh() async {
         guard let me else { return }
         do {
-            let (_, list) = try await ADSBClient.nearby(lat: me.latitude, lon: me.longitude, nm: Self.searchNM)
+            let (src, list) = try await ADSBClient.nearby(lat: me.latitude, lon: me.longitude, nm: Self.searchNM)
+            source = src
+            updatedAt = Date()
             let contacts = list
                 .compactMap { a -> Contact? in
                     guard let lat = a.lat, let lon = a.lon, a.altBaro != nil else { return nil }
@@ -119,6 +124,7 @@ final class RadarModel: ObservableObject {
             stale = false
 
             let n = contacts.count
+            contactCount = n
             let kind = useFilter.map { " " + (n == 1 ? $0.singular : $0.plural) } ?? ""
             let time = Date().formatted(date: .omitted, time: .standard)
             status = "\(n) \(n == 1 ? "avión" : "aviones")\(kind) en \(Int((Double(Self.searchNM) * 1.852).rounded())) km · \(time)"
